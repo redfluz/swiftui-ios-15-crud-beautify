@@ -2,18 +2,19 @@
 //  crudApp.swift
 //  crud
 //
-//  Created by user on 15/09/2021.
-//
 
 import SwiftUI
 
 @main
 struct crudApp: App {
+    @State private var store = PersonStore()
+
     var body: some Scene {
         WindowGroup {
-            NavigationView {
+            NavigationStack {
                 ListView()
-            }.navigationViewStyle(StackNavigationViewStyle())
+            }
+            .environment(store)
         }
     }
 }
